@@ -11,7 +11,8 @@
   "containerEnv": {
     "Parameters__nuget-config-path": "/home/vscode/.nuget/nuget.containers.config",
     "Amiasea__Capabilities__SourceKind": "SolutionFile",
-    "Amiasea__Capabilities__FilePath": "/workspaces/reseller/capabilities/search-campaign/capability.slnx;/workspaces/reseller/capabilities/capability-achievement-exchange/capability.slnx;/workspaces/reseller/capabilities/aquisition/capability.slnx"
+    "Amiasea__Capabilities__FilePath": "/workspaces/reseller/capabilities/search-campaign/capability.slnx;/workspaces/reseller/capabilities/capability-achievement-exchange/capability.slnx;/workspaces/reseller/capabilities/aquisition/capability.slnx",
+    "Amiasea__Capabilities__CapabilityFilterPattern": ""
   },
   "postCreateCommand": "bash .devcontainer/setup.sh; RC=$?; dotnet dev-certs https --trust || true; exit $RC",
   "customizations": {

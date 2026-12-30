@@ -170,4 +170,12 @@ Do not run multiple `dotnet test` processes across different capabilities in par
 dotnet test <capability>/test/<project>/<project>.csproj --no-build
 ```
 
+For integration tests that start the AppHost (`AspireWorkflowTestFixture`), set `Amiasea__Capabilities__CapabilityFilterPattern` to a case-insensitive regex of the capability name so the catalog only loads that capability (empty/unset = all capabilities, which is the default). This cuts build time and memory when exercising a single capability, e.g.:
+
+```
+Amiasea__Capabilities__CapabilityFilterPattern='^search-campaign$' dotnet test <capability>/test/<project>/<project>.csproj --no-build
+```
+
+The filter narrows the `Amiasea:Capabilities` catalog (see `reseller/README.md` → "CapabilityCatalog Mapping Rules"); it does not change which projects `dotnet test` builds directly.
+
 If you must run more than one project, run them serially (one command completes before the next starts). After an interrupted test run, remove stray `testhost.exe` / `dotnet test` processes before rerunning.

@@ -15,12 +15,12 @@ echo "$NUGET_CONTAINERS_CONFIG_BASE64" | base64 -d > /home/vscode/.nuget/nuget.c
 mkdir -p /workspaces/reseller/capabilities
 
 repos=(
-  "aspire-capability-architect|https://github.com/amiasea-enterprise-reseller/aspire-capability-architect"
+  "aspire-capability-architect|https://github.com/amiasea-enterprise-reseller/aspire-capability-architect.git"
   "capabilities/search-campaign|https://github.com/amiasea-enterprise-reseller/search-campaign.git"
-  "capabilities/capability-achievement-exchange|https://github.com/amiasea-enterprise-reseller/capability-achievement-exchange"
-  "capabilities/aquisition|https://github.com/amiasea-enterprise-reseller/aquisition"
-  "capabilities/common|https://github.com/amiasea-enterprise-reseller/common"
-  "dev-seeding|https://github.com/amiasea-enterprise-reseller/dev-seeding"
+  "capabilities/capability-achievement-exchange|https://github.com/amiasea-enterprise-reseller/capability-achievement-exchange.git"
+  "capabilities/aquisition|https://github.com/amiasea-enterprise-reseller/aquisition.git"
+  "capabilities/common|https://github.com/amiasea-enterprise-reseller/common.git"
+  "dev-seeding|https://github.com/amiasea-enterprise-reseller/dev-seeding.git"
 )
 
 for entry in "${repos[@]}"; do
