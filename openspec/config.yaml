@@ -1,0 +1,60 @@
+schema: spec-driven
+
+# Project context
+context: |
+  OpenSpec for the reseller workbench lives only in workbench/. Read
+  workbench/AGENTS.md before writing or applying a change. Code is in the
+  sibling reseller/ and solution-primitives workspace folders.
+
+  Segment every spec and every change delta by the repository it changes.
+  Use these capability ids and no others unless AGENTS.md is updated first:
+
+  - aspire-capability-architect → reseller/aspire-capability-architect
+  - search-campaign → reseller/capabilities/search-campaign
+  - capability-achievement-exchange → reseller/capabilities/capability-achievement-exchange
+  - aquisition → reseller/capabilities/aquisition (spelling has no "c")
+  - common → reseller/capabilities/common (shared libraries, not a capability)
+  - dev-seeding → reseller/dev-seeding (not a capability)
+  - dev-workflow-actions → no repo yet; cross-capability UI driver
+
+  One change may contain several of those ids under changes/<name>/specs/.
+  Do not put a delta on a capability when the work only references that
+  capability's Data project or UI.
+
+  SPEC SCOPE RULE: specs describe domain-level, user-visible behavior (UI,
+  API, or a developer workflow such as seeding). Keep host wiring, schema,
+  and coding patterns in README.md and AGENTS.md files.
+
+  capabilities/common is not a capability. Do not plan per-capability seed
+  projects for the holistic seeder.
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

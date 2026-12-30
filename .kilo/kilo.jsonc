@@ -1,0 +1,18 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "mcp": {
+    "playwright": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@playwright/mcp@latest",
+        "--extension"
+      ],
+      "environment": {
+        "PLAYWRIGHT_MCP_EXTENSION_TOKEN": "d8Ok2WtfYVTy-T55qkpdeSbFCJxjALTqj7w5GMkZ7EE"
+      },
+      "enabled": true
+    }
+  }
+}

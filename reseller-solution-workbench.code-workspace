@@ -1,0 +1,28 @@
+{
+  "folders": [
+    {
+      "name": "workbench",
+      "path": "."
+    },
+    {
+      "name": "reseller",
+      "path": "../reseller"
+    },
+    {
+      "name": "solution-primitives",
+      "path": "../../amiasea-enterprise-solution-primitives"
+    },
+    {
+      "name": "enterprise",
+      "path": "../../amiasea-enterprise"
+    }
+  ],
+"settings": {
+    "terminal.integrated.defaultProfile.windows": "PowerShell",
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2,
+    "editor.indentSize": 2,
+    "editor.detectIndentation": false,
+    "LiteLLM__ApiKey": "sk-test-master-key-change-me"
+	}
+}
