@@ -1,9 +1,16 @@
 {
   "name": "Aspire .NET 11 Multi-Org Workspace",
   "image": "mcr.microsoft.com/devcontainers/dotnet:11.0",
+  "hostRequirements": {
+    "cpus": 8,
+    "memory": "32gb"
+  },
   "features": {
     "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
   },
+  "containerEnv": {
+    "Parameters__nuget-config-path": "/home/vscode/.nuget/nuget.containers.config"
+  }
   "postCreateCommand": "dotnet dev-certs https --trust && bash .devcontainer/setup-repos.sh",
   "customizations": {
     "vscode": {

@@ -6,9 +6,13 @@ The workspace file is `C:\repos\alfredoball-reseller\reseller-solution-workbench
 
 `alfredoball-reseller` is a directory of repositories plus this folder. It is not one git repository.
 
+## Repositories
+
+Repo catalog: [repos.md](repos.md). It defines what counts as a repo root and lists every repo; the `.code-workspace` folder list is not the catalog.
+
 | Workspace folder | Path | Role |
 | --- | --- | --- |
-| `workbench` | `C:\repos\alfredoball-reseller\workbench` | This file and `openspec/`. Planning and assistant context live here, not in the code repos. |
+| `workbench` | `C:\repos\alfredoball-reseller\workbench` | Assistant context: this file, `repos.md`, `openspec/`, and `workflows/`. |
 | `reseller` | `C:\repos\alfredoball-reseller\reseller` | Reseller solution repos. Local guide: `reseller/AGENTS.md`. Architecture: `reseller/README.md`. |
 | `solution-primitives` | `C:\repos\amiasea-enterprise-solution-primitives` | Shared Aspire host images and workflow packages. Local guide: `solution-primitives/AGENTS.md`. |
 | `enterprise` | `C:\repos\amiasea-enterprise` | Separate enterprise repo. Leave it alone unless the task names it. |
