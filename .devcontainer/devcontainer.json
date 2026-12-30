@@ -2,8 +2,8 @@
   "name": "Aspire .NET 11 Multi-Org Workspace",
   "image": "mcr.microsoft.com/devcontainers/dotnet:11.0",
   "hostRequirements": {
-    "cpus": 2,
-    "memory": "8gb"
+    "cpus": 4,
+    "memory": "16gb"
   },
   "features": {
     "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
