@@ -59,6 +59,9 @@
       }
     },
     "vscode": {
+      "settings": {
+        "task.allowAutomaticTasks": "on"
+      },
       "extensions": [
         "ms-dotnettools.csdevkit",
         "ms-dotnettools.csharp",
