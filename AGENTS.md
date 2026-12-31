@@ -170,12 +170,6 @@ Do not run multiple `dotnet test` processes across different capabilities in par
 dotnet test <capability>/test/<project>/<project>.csproj --no-build
 ```
 
-For integration tests that start the AppHost (`AspireWorkflowTestFixture`), set `Amiasea__Capabilities__CapabilityFilterPattern` to a case-insensitive regex of the capability name so the catalog only loads that capability (empty/unset = all capabilities, which is the default). This cuts build time and memory when exercising a single capability, e.g.:
-
-```
-Amiasea__Capabilities__CapabilityFilterPattern='^search-campaign$' dotnet test <capability>/test/<project>/<project>.csproj --no-build
-```
-
-The filter narrows the `Amiasea:Capabilities` catalog (see `reseller/README.md` → "CapabilityCatalog Mapping Rules"); it does not change which projects `dotnet test` builds directly.
+The devcontainer defaults `Amiasea__Capabilities__CapabilityFilterPattern` to empty, which means all capabilities are included (correct for a human-driven `aspire run` and for Playwright MCP workflows that need the full stack). When a test starts the AppHost (`AspireWorkflowTestFixture`), the value passed into that AppHost instance overrides the env var, so the fixture can scope the catalog to the capability under test. The regex is matched against the capability folder name in the `.slnx` (`search-campaign`, `capability-achievement-exchange`, `aquisition`), so it must account for that text — e.g. `(?i)achievement.*exchange` for the achievement exchange, not a bare `(AchievementExchange)` (the hyphen breaks a plain match). This cuts AppHost build time and memory when exercising a single capability. The filter narrows the catalog (see `reseller/README.md` → "CapabilityCatalog Mapping Rules"); it does not change which projects `dotnet test` builds directly.
 
 If you must run more than one project, run them serially (one command completes before the next starts). After an interrupted test run, remove stray `testhost.exe` / `dotnet test` processes before rerunning.
