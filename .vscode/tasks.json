@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Open Multi-Repo Workspace",
+      "type": "shell",
+      "command": "code /workspaces/reseller-workbench/reseller-solution-workbench.code-workspace",
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "presentation": {
+        "reveal": "never",
+        "panel": "dedicated"
+      }
+    }
+  ]
+}

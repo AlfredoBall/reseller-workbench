@@ -6,7 +6,8 @@
     "memory": "16gb"
   },
   "features": {
-    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {},
+    "ghcr.io/devcontainers/features/sshd:1": { "version": "latest" }
   },
   "containerEnv": {
     "Parameters__nuget-config-path": "/home/vscode/.nuget/nuget.containers.config",
