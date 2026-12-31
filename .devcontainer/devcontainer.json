@@ -8,7 +8,7 @@
   "features": {
     "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {},
     "ghcr.io/devcontainers/features/sshd:1": { "version": "latest" },
-    "ghcr.io/microsoft/aspire-devcontainer-feature/aspire:1": {}
+    "ghcr.io/microsoft/aspire-devcontainer-feature/aspire:3": {}
   },
   "containerEnv": {
     "Parameters__nuget-config-path": "/home/vscode/.nuget/nuget.containers.config",
