@@ -2,15 +2,15 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Open Multi-Repo Workspace",
+      "label": "Ensure Azure SQL Database Container Running",
       "type": "shell",
-      "command": "code /workspaces/reseller-workbench/reseller-solution-workbench.code-workspace",
+      "command": "docker start sqldb 2>/dev/null || docker run --name sqldb --memory 2g --cpus 2 -e ACCEPT_EULA=Y -e \"MSSQL_SA_PASSWORD=YourStrongPassword!\" -p 127.0.0.1:1433:1433 -d mcr.microsoft.com/mssql/azure-sql-db-server:latest",
       "runOptions": {
         "runOn": "folderOpen"
       },
       "presentation": {
-        "reveal": "never",
-        "panel": "dedicated"
+        "reveal": "silent",
+        "panel": "shared"
       }
     }
   ]
