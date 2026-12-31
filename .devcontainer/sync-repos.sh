@@ -36,13 +36,15 @@ for entry in "${repos[@]}"; do
     continue
   fi
 
-  if git -C "$target" diff-index --quiet HEAD -- 2>/dev/null; then
-    echo "Syncing $relpath"
-    git -C "$target" fetch origin 2>/dev/null || true
-    git -C "$target" pull --ff-only 2>/dev/null || echo "Skipping fast-forward for $relpath (branch diverged)"
-  else
-    echo "Skipping $relpath (uncommitted changes present)"
+  if [ -n "$(git -C "$target" status --porcelain 2>/dev/null)" ]; then
+    echo "Discarding uncommitted changes in $relpath"
+    git -C "$target" reset --hard HEAD 2>/dev/null || true
+    git -C "$target" clean -fd 2>/dev/null || true
   fi
+
+  echo "Syncing $relpath"
+  git -C "$target" fetch origin 2>/dev/null || true
+  git -C "$target" pull --ff-only 2>/dev/null || echo "Skipping fast-forward for $relpath (branch diverged)"
 done
 
 echo "Sibling repos synced"
