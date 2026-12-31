@@ -16,4 +16,4 @@ echo "$NUGET_CONTAINERS_CONFIG_BASE64" | base64 -d > /home/vscode/.nuget/nuget.c
 #    Clone if missing, then fast-forward only if clean. Never rm -rf an existing
 #    Codespace checkout because that destroys uncommitted work.
 mkdir -p /workspaces/reseller/capabilities
-bash .devcontainer/sync-repos.sh
+bash .devcontainer/sync-repos.sh || true

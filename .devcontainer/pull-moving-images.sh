@@ -18,6 +18,11 @@ if [ ! -f "$MOVING_IMAGES_FILE" ]; then
   exit 0
 fi
 
+# ghcr.io images may be private; a live Codespace uses the user's scoped token.
+if [ -n "${GITHUB_TOKEN:-}" ]; then
+  echo "${GITHUB_TOKEN}" | docker login ghcr.io -u "${GITHUB_ACTOR:-x-access-token}" --password-stdin >/dev/null 2>&1 || true
+fi
+
 while IFS= read -r img || [ -n "$img" ]; do
   [ -z "$img" ] || [[ "$img" =~ ^[[:space:]]*# ]] && continue
   img="${img#"${img%%[![:space:]]*}"}"

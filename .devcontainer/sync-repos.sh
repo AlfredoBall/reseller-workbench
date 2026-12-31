@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Clone sibling repos once and keep them fast-forwarded on later updates.
 # Do not rm -rf existing checkouts; that destroys uncommitted Codespace work.
-set -euo pipefail
+set -uo pipefail
 
 RESELLER_ROOT="/workspaces/reseller"
 
@@ -23,20 +23,25 @@ for entry in "${repos[@]}"; do
 
   if [ ! -d "$target/.git" ]; then
     echo "Cloning $relpath"
-    if ! git clone "$url" "$target"; then
+    if ! git clone "$url" "$target" 2>/dev/null; then
       echo "Warning: failed to clone $relpath" >&2
       continue
     fi
+    continue
+  fi
+
+  # A freshly cloned or reset checkout may not have HEAD resolved yet.
+  if ! git -C "$target" rev-parse --verify --quiet HEAD >/dev/null 2>&1; then
+    echo "Skipping $relpath (HEAD not resolved)"
+    continue
+  fi
+
+  if git -C "$target" diff-index --quiet HEAD -- 2>/dev/null; then
+    echo "Syncing $relpath"
+    git -C "$target" fetch origin 2>/dev/null || true
+    git -C "$target" pull --ff-only 2>/dev/null || echo "Skipping fast-forward for $relpath (branch diverged)"
   else
-    if git -C "$target" diff-index --quiet HEAD --; then
-      echo "Syncing $relpath"
-      git -C "$target" fetch origin
-      if ! git -C "$target" pull --ff-only; then
-        echo "Skipping fast-forward for $relpath (branch diverged)"
-      fi
-    else
-      echo "Skipping $relpath (uncommitted changes present)"
-    fi
+    echo "Skipping $relpath (uncommitted changes present)"
   fi
 done
 
