@@ -9,8 +9,9 @@ set -euo pipefail
 # echo "https://AlfredoBall:${MULTI_ORG_TOKEN}@github.com" > ~/.git-credentials
 
 # 2. Decode private NuGet containers config (live Codespace only).
-mkdir -p /home/vscode/.nuget
+mkdir -p /home/vscode/.nuget/NuGet
 echo "$NUGET_CONTAINERS_CONFIG_BASE64" | base64 -d > /home/vscode/.nuget/nuget.containers.config
+cp /home/vscode/.nuget/nuget.containers.config /home/vscode/.nuget/NuGet/NuGet.Config
 
 # 3. Mirror the reseller/ directory structure so relative paths resolve.
 #    Clone if missing, then fast-forward only if clean. Never rm -rf an existing

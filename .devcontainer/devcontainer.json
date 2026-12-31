@@ -11,13 +11,15 @@
     "ghcr.io/microsoft/aspire-devcontainer-feature/aspire:3": {}
   },
   "containerEnv": {
-    "Parameters__nuget-config-path": "/home/vscode/.nuget/nuget.containers.config",
+    "NUGET_CONFIG_FILE": "/home/vscode/.nuget/nuget.containers.config",
+    "Parameters__nugetConfigPath": "/home/vscode/.nuget/nuget.containers.config",
     "Amiasea__Capabilities__SourceKind": "SolutionFile",
     "Amiasea__Capabilities__FilePath": "/workspaces/reseller/capabilities/search-campaign/capability.slnx;/workspaces/reseller/capabilities/capability-achievement-exchange/capability.slnx;/workspaces/reseller/capabilities/aquisition/capability.slnx",
     "Amiasea__Capabilities__CapabilityFilterPattern": ""
   },
   "remoteEnv": {
-    "Parameters__nuget-config-path": "/home/vscode/.nuget/nuget.containers.config",
+    "NUGET_CONFIG_FILE": "/home/vscode/.nuget/nuget.containers.config",
+    "Parameters__nugetConfigPath": "/home/vscode/.nuget/nuget.containers.config",
     "Amiasea__Capabilities__SourceKind": "SolutionFile",
     "Amiasea__Capabilities__FilePath": "/workspaces/reseller/capabilities/search-campaign/capability.slnx;/workspaces/reseller/capabilities/capability-achievement-exchange/capability.slnx;/workspaces/reseller/capabilities/aquisition/capability.slnx",
     "Amiasea__Capabilities__CapabilityFilterPattern": ""

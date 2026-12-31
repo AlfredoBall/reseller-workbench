@@ -13,7 +13,7 @@ Amiasea__Capabilities__FilePath=C:\repos\alfredoball-reseller\reseller\capabilit
 ```
 
 Also required (via user secrets or environment):
-- `Parameters:nuget-config-path` → `C:\Users\alfre\.nuget\nuget.containers.config`
+- `Parameters:nugetConfigPath` → `C:\Users\alfre\.nuget\nuget.containers.config`
 
 ### Cleanup after interrupted runs
 
