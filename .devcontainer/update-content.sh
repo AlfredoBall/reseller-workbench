@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Refresh checked-out content and warm NuGet cache during prebuild/incremental
-# updates. Heavy Docker pulls stay in onCreateCommand/postStartCommand.
+# Refresh checked-out content during prebuild/incremental updates.
+# NuGet restore is intentionally not here: the private feed credentials are only
+# available in live Codespace sessions (setup.sh/postStartCommand), not in the
+# prebuild runner's non-user context.
 set -euo pipefail
 
-bash .devcontainer/sync-repos.sh
-
-dotnet restore /workspaces/reseller/aspire-capability-architect/src/Amiasea.Aspire.Capability.Architect.AppHost/Amiasea.Aspire.Capability.Architect.AppHost.csproj
+bash .devcontainer/sync-repos.sh || true
 
 echo "Content updated"
