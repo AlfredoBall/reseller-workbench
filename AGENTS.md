@@ -173,3 +173,34 @@ dotnet test <capability>/test/<project>/<project>.csproj --no-build
 The devcontainer defaults `Amiasea__Capabilities__CapabilityFilterPattern` to empty, which means all capabilities are included (correct for a human-driven `aspire run` and for Playwright MCP workflows that need the full stack). When a test starts the AppHost (`AspireWorkflowTestFixture`), the value passed into that AppHost instance overrides the env var, so the fixture can scope the catalog to the capability under test. The regex is matched against the capability folder name in the `.slnx` (`search-campaign`, `capability-achievement-exchange`, `aquisition`), so it must account for that text — e.g. `(?i)achievement.*exchange` for the achievement exchange, not a bare `(AchievementExchange)` (the hyphen breaks a plain match). This cuts AppHost build time and memory when exercising a single capability. The filter narrows the catalog (see `reseller/README.md` → "CapabilityCatalog Mapping Rules"); it does not change which projects `dotnet test` builds directly.
 
 If you must run more than one project, run them serially (one command completes before the next starts). After an interrupted test run, remove stray `testhost.exe` / `dotnet test` processes before rerunning.
+
+### CapabilityFilterPattern plumbing
+
+- `BaseTestFixture.cs` (`reseller/capabilities/common/src/Amiasea.Reseller.Common.Test`) adds a virtual `CapabilityFilterPattern => null` property and `GetAppHostArgs(IConfiguration)` which appends `--Amiasea:Capabilities:CapabilityFilterPattern=<regex>` when set. All 8 AppHost fixtures call `base.GetAppHostArgs(configuration)` and set their own `CapabilityFilterPattern` override.
+- Fixture filters: Worker.Test `^search-campaign$|^capability-achievement-exchange$` (needs AchievementExchange worker for qualification); Processing/Ui/SearchCampaign `^search-campaign$`; AchievementExchange tests `^capability-achievement-exchange$`.
+- `CapabilityCatalogOptions` maps from `Amiasea:Capabilities` config section; property is `CapabilityFilterPattern`.
+- Filter affects AppHost catalog/runtime references only — migration projects/packages (`DataWorkflow.cs`) still see all capabilities from the catalog, which can cause cross-capability migration leakage when unfiltered.
+
+### Codespace/devcontainer testing
+
+- `devcontainer.json` `containerEnv` sets `Amiasea__Capabilities__CapabilityFilterPattern`, `SourceKind`, `FilePath`, and `Parameters__nuget-config-path`. `remoteEnv` additionally forwards `Parameters__nuget-config-path` so the VS Code C# debugger (F5 via `launchSettings.json`) inherits it — `containerEnv` alone is not enough for the debugger process.
+- `sync-repos.sh` now discards uncommitted changes (`git reset --hard HEAD; git clean -fd`) before pulling, so sibling repos always fast-forward from GitHub. Previously it skipped repos with uncommitted changes, which left the codespace with stale code.
+- `post-start.sh` runs `dotnet restore` (no private NuGet credentials in devcontainer); `update-content.sh` does not.
+- `setup.sh` runs `dotnet dev-certs https --trust` — OpenSSL trust warning is expected and harmless.
+- SQL Server (`DataWorkflow.cs`) needs `.WithEnvironment("ACCEPT_EULA", "Y")` and `.WithEnvironment("SA_PASSWORD", "Reseller_Dev_Password_123!")`. Without them, the container starts but Aspire marks it Unhealthy and migrations fail.
+- SQL Server container reports "Unhealthy" in Aspire even when SQL Server itself reaches "Available" — likely a `SA_PASSWORD` vs `MSSQL_SA_PASSWORD` health check mismatch. Investigate `DataWorkflow.cs` health check config if the AppHost won't start.
+- NuGet private package restore requires `Parameters__nuget-config-path=/home/vscode/.nuget/nuget.containers.config` inline when running `dotnet test` over `gh codespace ssh`; `containerEnv` + `remoteEnv` cover VS Code F5.
+
+### SearchCampaign Api.Test namespace
+
+- Generated GraphQL client namespace is `Amiasea.Reseller.SearchCampaign.GQL.Client.GraphQL`, not `GL.Client.GraphQL`. Fix any `GL.Client.GraphQL` references to `GQL.Client.GraphQL`.
+
+### Plain unit tests Quartz override
+
+- Plain (non-AppHost) unit tests still override `Quartz:*:ReconcileCron` to `0/1 * * * * ?`. AppHost `appsettings.json` uses `0/5 * * * * ?` (every 5 seconds).
+
+### Miscellaneous
+
+- `CODESPACES=false` fix in `BaseTestFixture.cs:85-93` — disables Aspire Codespaces port forwarding when running tests inside the container, since they connect via localhost.
+- `Amiasea.Aspire.Workflow.Contract` 1.0.11 supports `CapabilityFilterPattern`.
+- `start-seed` AppHost parameter defaults true; `BaseTestFixture` passes `--Parameters:start-seed=false`.
