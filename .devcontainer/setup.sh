@@ -1,33 +1,19 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# 1. Store Git credentials for all orgs
-git config --global credential.helper store
-echo "https://AlfredoBall:${MULTI_ORG_TOKEN}@github.com" > ~/.git-credentials
+# Temporarily disabled while validating customizations.codespaces.repositories.
+# Classic PAT in ~/.git-credentials overrides scoped tokens and is not available
+# during GitHub Prebuilds (non-user context). Re-enable if sibling repo
+# cloning/pulling fails under customizations.
+# git config --global credential.helper store
+# echo "https://AlfredoBall:${MULTI_ORG_TOKEN}@github.com" > ~/.git-credentials
 
-# 2. Decode private NuGet containers config
+# 2. Decode private NuGet containers config (live Codespace only).
 mkdir -p /home/vscode/.nuget
 echo "$NUGET_CONTAINERS_CONFIG_BASE64" | base64 -d > /home/vscode/.nuget/nuget.containers.config
 
 # 3. Mirror the reseller/ directory structure so relative paths resolve.
-#    Codespace repo (workbench) is already at /workspaces/reseller-workbench.
-#    We clone the sibling repos from amiasea-enterprise-reseller under /workspaces/reseller/.
+#    Clone if missing, then fast-forward only if clean. Never rm -rf an existing
+#    Codespace checkout because that destroys uncommitted work.
 mkdir -p /workspaces/reseller/capabilities
-
-repos=(
-  "aspire-capability-architect|https://github.com/amiasea-enterprise-reseller/aspire-capability-architect.git"
-  "capabilities/search-campaign|https://github.com/amiasea-enterprise-reseller/search-campaign.git"
-  "capabilities/capability-achievement-exchange|https://github.com/amiasea-enterprise-reseller/capability-achievement-exchange.git"
-  "capabilities/aquisition|https://github.com/amiasea-enterprise-reseller/aquisition.git"
-  "capabilities/common|https://github.com/amiasea-enterprise-reseller/common.git"
-  "dev-seeding|https://github.com/amiasea-enterprise-reseller/dev-seeding.git"
-)
-
-for entry in "${repos[@]}"; do
-  relpath="${entry%%|*}"
-  url="${entry##*|}"
-  target="/workspaces/reseller/$relpath"
-  rm -rf "$target"
-  mkdir -p "$(dirname "$target")"
-  git clone "$url" "$target"
-done
+bash .devcontainer/sync-repos.sh
