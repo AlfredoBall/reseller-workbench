@@ -1,1 +1,9 @@
 mcr.microsoft.com/azure-messaging/servicebus-emulator:2.0.1
+ghcr.io/amiasea/aspnetcore-graphql-schema-gen:latest
+ghcr.io/amiasea/aspnetcore-host-api:latest
+ghcr.io/amiasea/blazor-host-ui:latest
+ghcr.io/amiasea/ef-migrations:latest
+ghcr.io/amiasea/netcore-host-worker-hub:latest
+ghcr.io/berriai/litellm:main-stable
+ghcr.io/potterluo/gpt-zero:latest
+mcr.microsoft.com/mssql/azure-sql-db-server:latest

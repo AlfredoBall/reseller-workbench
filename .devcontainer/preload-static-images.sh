@@ -1,15 +1,17 @@
 #!/usr/bin/env bash
-# Pull static, rarely-changing infrastructure images during the prebuild so
-# they are already cached when a Codespace boots from the snapshot.
+# Pull static infrastructure images during the prebuild so they are already
+# cached when a Codespace boots from the snapshot. Aspire's AppHost still runs
+# its own ImagePullPolicy.Always layer check at container start, so no extra
+# startup pull is needed here.
 set -euo pipefail
+
+STATIC_IMAGES_FILE=".devcontainer/static-images.txt"
+PULL_TIMEOUT="${STATIC_PULL_TIMEOUT:-900}"
 
 if ! command -v docker >/dev/null 2>&1; then
   echo "Docker not available; skipping static image preload" >&2
   exit 0
 fi
-
-STATIC_IMAGES_FILE=".devcontainer/static-images.txt"
-PULL_TIMEOUT="${STATIC_PULL_TIMEOUT:-900}"
 
 if [ ! -f "$STATIC_IMAGES_FILE" ]; then
   echo "Static images manifest not found: $STATIC_IMAGES_FILE" >&2
@@ -17,7 +19,6 @@ if [ ! -f "$STATIC_IMAGES_FILE" ]; then
 fi
 
 while IFS= read -r img || [ -n "$img" ]; do
-  # Skip blank lines and comments.
   [ -z "$img" ] || [[ "$img" =~ ^[[:space:]]*# ]] && continue
   img="${img#"${img%%[![:space:]]*}"}"
   img="${img%"${img##*[![:space:]]}"}"

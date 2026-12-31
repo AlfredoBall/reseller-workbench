@@ -1,18 +1,11 @@
 #!/usr/bin/env bash
-# Fast per-start tasks: sync sibling repos, pull moving images, restore NuGet
-# packages from the private feed, trust certs.
-# NuGet restore runs here (not updateContentCommand) because the private feed
-# credentials are available in live Codespace sessions only.
+# Fast per-start tasks: sync sibling repos and trust certs.
+# All container images are preloaded during the prebuild (onCreateCommand);
+# Aspire's AppHost handles its own ImagePullPolicy.Always layer check at
+# container start, so no startup docker pull is needed here.
 set -uo pipefail
 
 bash .devcontainer/sync-repos.sh || true
-bash .devcontainer/pull-moving-images.sh || true
-
-if [ -f "/home/vscode/.nuget/nuget.containers.config" ]; then
-  dotnet restore /workspaces/reseller/aspire-capability-architect/src/Amiasea.Aspire.Capability.Architect.AppHost/Amiasea.Aspire.Capability.Architect.AppHost.csproj --configfile /home/vscode/.nuget/nuget.containers.config || true
-else
-  echo "NuGet containers config not present; skipping dotnet restore" >&2
-fi
 
 dotnet dev-certs https --trust || true
 
