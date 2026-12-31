@@ -16,9 +16,6 @@
     "Amiasea__Capabilities__FilePath": "/workspaces/reseller/capabilities/search-campaign/capability.slnx;/workspaces/reseller/capabilities/capability-achievement-exchange/capability.slnx;/workspaces/reseller/capabilities/aquisition/capability.slnx",
     "Amiasea__Capabilities__CapabilityFilterPattern": ""
   },
-  "remoteEnv": {
-    "GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN": "${localEnv:GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:app.github.dev}"
-  },
   "onCreateCommand": "bash .devcontainer/preload-static-images.sh",
   "updateContentCommand": "bash .devcontainer/update-content.sh",
   "postCreateCommand": "bash .devcontainer/setup.sh; RC=$?; dotnet dev-certs https --trust || true; exit $RC",
