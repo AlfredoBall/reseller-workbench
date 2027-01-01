@@ -183,13 +183,13 @@ If you must run more than one project, run them serially (one command completes 
 
 ### Codespace/devcontainer testing
 
-- `devcontainer.json` `containerEnv` sets `Amiasea__Capabilities__CapabilityFilterPattern`, `SourceKind`, `FilePath`, `Parameters__nugetConfigPath`, and `NUGET_CONFIG_FILE`. `remoteEnv` additionally forwards `Parameters__nugetConfigPath` so the VS Code C# debugger (F5 via `launchSettings.json`) inherits it — `containerEnv` alone is not enough for the debugger process.
+- `devcontainer.json` `containerEnv` sets `Amiasea__Capabilities__CapabilityFilterPattern`, `SourceKind`, `FilePath`, and `NUGET_AUTH_TOKEN` (from `MULTI_ORG_TOKEN`). `remoteEnv` additionally forwards `NUGET_AUTH_TOKEN` so the VS Code C# debugger (F5 via `launchSettings.json`) inherits it — `containerEnv` alone is not enough for the debugger process.
 - `sync-repos.sh` now discards uncommitted changes (`git reset --hard HEAD; git clean -fd`) before pulling, so sibling repos always fast-forward from GitHub. Previously it skipped repos with uncommitted changes, which left the codespace with stale code.
 - `post-start.sh` runs `dotnet restore` (no private NuGet credentials in devcontainer); `update-content.sh` does not.
 - `setup.sh` runs `dotnet dev-certs https --trust` — OpenSSL trust warning is expected and harmless.
 - SQL Server (`DataWorkflow.cs`) needs `.WithEnvironment("ACCEPT_EULA", "Y")` and `.WithEnvironment("SA_PASSWORD", "Reseller_Dev_Password_123!")`. Without them, the container starts but Aspire marks it Unhealthy and migrations fail.
 - SQL Server container reports "Unhealthy" in Aspire even when SQL Server itself reaches "Available" — likely a `SA_PASSWORD` vs `MSSQL_SA_PASSWORD` health check mismatch. Investigate `DataWorkflow.cs` health check config if the AppHost won't start.
-- NuGet private package restore requires `Parameters__nugetConfigPath=/home/vscode/.nuget/nuget.containers.config` inline when running `dotnet test` over `gh codespace ssh`; `containerEnv` + `remoteEnv` cover VS Code F5. `NUGET_CONFIG_FILE` is also set so `dotnet restore` discovers the config automatically.
+- NuGet private package restore relies on the repo `NuGet.Config` (sources `github-amiasea` and `github-amiasea-enterprise-orchard` with `ClearTextPassword=%NUGET_AUTH_TOKEN%`) plus an exported `NUGET_AUTH_TOKEN`. Containers created by Aspire receive the token via `.WithEnvironment("NUGET_AUTH_TOKEN", ...)`; host projects read the repo `NuGet.Config` directly. `setup.sh` maps `MULTI_ORG_TOKEN` to `NUGET_AUTH_TOKEN` in `~/.bashrc`. When running `dotnet test` over `gh codespace ssh`, export `NUGET_AUTH_TOKEN` inline from `MULTI_ORG_TOKEN`.
 
 ### SearchCampaign Api.Test namespace
 

@@ -14,15 +14,15 @@
     "ghcr.io/microsoft/aspire-devcontainer-feature/aspire:3": {}
   },
   "containerEnv": {
-    "NUGET_CONFIG_FILE": "/home/vscode/.nuget/nuget.containers.config",
-    "Parameters__nugetConfigPath": "/home/vscode/.nuget/nuget.containers.config",
+    "NUGET_AUTH_TOKEN": "${localEnv:MULTI_ORG_TOKEN}",
+    "SSL_CERT_DIR": "/home/vscode/.aspnet/dev-certs/trust:/usr/lib/ssl/certs",
     "Amiasea__Capabilities__SourceKind": "SolutionFile",
     "Amiasea__Capabilities__FilePath": "/workspaces/reseller/capabilities/search-campaign/capability.slnx;/workspaces/reseller/capabilities/capability-achievement-exchange/capability.slnx;/workspaces/reseller/capabilities/aquisition/capability.slnx",
     "Amiasea__Capabilities__CapabilityFilterPattern": ""
   },
   "remoteEnv": {
-    "NUGET_CONFIG_FILE": "/home/vscode/.nuget/nuget.containers.config",
-    "Parameters__nugetConfigPath": "/home/vscode/.nuget/nuget.containers.config",
+    "NUGET_AUTH_TOKEN": "${localEnv:MULTI_ORG_TOKEN}",
+    "SSL_CERT_DIR": "/home/vscode/.aspnet/dev-certs/trust:/usr/lib/ssl/certs",
     "Amiasea__Capabilities__SourceKind": "SolutionFile",
     "Amiasea__Capabilities__FilePath": "/workspaces/reseller/capabilities/search-campaign/capability.slnx;/workspaces/reseller/capabilities/capability-achievement-exchange/capability.slnx;/workspaces/reseller/capabilities/aquisition/capability.slnx",
     "Amiasea__Capabilities__CapabilityFilterPattern": ""

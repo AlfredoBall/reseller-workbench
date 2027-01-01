@@ -8,13 +8,12 @@ set -euo pipefail
 # git config --global credential.helper store
 # echo "https://AlfredoBall:${MULTI_ORG_TOKEN}@github.com" > ~/.git-credentials
 
-# 2. Decode private NuGet containers config (live Codespace only).
-mkdir -p /home/vscode/.nuget/NuGet
-echo "$NUGET_CONTAINERS_CONFIG_BASE64" | base64 -d > /home/vscode/.nuget/nuget.containers.config
-cp /home/vscode/.nuget/nuget.containers.config /home/vscode/.nuget/NuGet/NuGet.Config
-
 # 3. Mirror the reseller/ directory structure so relative paths resolve.
 #    Clone if missing, then fast-forward only if clean. Never rm -rf an existing
 #    Codespace checkout because that destroys uncommitted work.
 mkdir -p /workspaces/reseller/capabilities
 bash .devcontainer/sync-repos.sh || true
+
+if [ -n "${MULTI_ORG_TOKEN:-}" ]; then
+  grep -q 'export NUGET_AUTH_TOKEN=' /home/vscode/.bashrc 2>/dev/null || echo 'export NUGET_AUTH_TOKEN="$MULTI_ORG_TOKEN"' >> /home/vscode/.bashrc
+fi
