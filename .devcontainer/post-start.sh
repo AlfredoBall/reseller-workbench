@@ -9,7 +9,12 @@ bash .devcontainer/sync-repos.sh || true
 
 dotnet dev-certs https --trust || true
 
-docker start sqldb 2>/dev/null || docker run --name sqldb --memory 2g --cpus 2 -e ACCEPT_EULA=Y -e \"MSSQL_SA_PASSWORD=YourStrongPassword!\" -p 127.0.0.1:1433:1433 -d mcr.microsoft.com/mssql/azure-sql-db-server:latest
+# Re-create sqldb if it is still bound to 127.0.0.1 (bridge containers cannot
+# reach a loopback-only publish). Reusing an already-0.0.0.0 instance preserves data.
+if ! docker port sqldb 2>/dev/null | grep -q '0.0.0.0:1433'; then
+  docker rm -f sqldb >/dev/null 2>&1 || true
+  docker run --name sqldb --memory 2g --cpus 2 -e ACCEPT_EULA=Y -e "MSSQL_SA_PASSWORD=YourStrongPassword!" -p 1433:1433 -d mcr.microsoft.com/mssql/azure-sql-db-server:latest
+fi
 
 mkdir -p /home/vscode/.nuget/NuGet
 cp /home/vscode/.nuget/nuget.containers.config /home/vscode/.nuget/NuGet/NuGet.Config 2>/dev/null || true

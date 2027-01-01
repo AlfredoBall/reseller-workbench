@@ -5,6 +5,9 @@
     "cpus": 4,
     "memory": "16gb"
   },
+  "runArgs": [
+    "--add-host=host.docker.internal:host-gateway"
+  ],
   "features": {
     "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {},
     "ghcr.io/devcontainers/features/sshd:1": { "version": "latest" },
